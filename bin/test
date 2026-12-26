@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Run every test: the relay's Go integration suite (real UDP sockets) and the
+# desktop's Qt unit tests, both headless.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "== server =="
+(cd server && go test -count=1 ./...)
+
+echo "== desktop =="
+desktop/bin/test

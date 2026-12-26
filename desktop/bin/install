@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Build and install the desktop client as an Arch package, so it shows up in
+# the Omarchy launcher with its icon. Run bin/build first (and build weft-net).
+set -euo pipefail
+cd "$(dirname "$0")/../pkgbuild"
+makepkg -fsi --noconfirm

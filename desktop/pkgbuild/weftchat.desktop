@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=weftchat
+GenericName=Chat and Voice
+Comment=Encrypted chat and voice channels over weft-net
+Exec=weftchat
+Icon=weftchat
+Terminal=false
+Categories=Network;Chat;InstantMessaging;
+Keywords=chat;voice;discord;encrypted;weft;
+StartupWMClass=weftchat
+StartupNotify=true

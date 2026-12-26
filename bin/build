@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Build everything: the weft-net library if needed, the Go relay, then the
+# desktop client.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+WEFT_NET="${WEFT_NET_DIR:-../weft-net}"
+
+if [[ ! -f "$WEFT_NET/build/libweft_net.a" ]]; then
+    echo "building weft-net in $WEFT_NET"
+    make -C "$WEFT_NET"
+fi
+
+echo "building server"
+(cd server && go build -o build/weftchat-server .)
+
+echo "building desktop client"
+WEFT_ROOT="$WEFT_NET" desktop/bin/build
+
+echo "ok: server/build/weftchat-server desktop/build/weftchat"

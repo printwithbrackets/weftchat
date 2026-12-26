@@ -1,0 +1,41 @@
+# Maintainer: weftchat contributors
+pkgname=weftchat
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Encrypted chat and voice channels over weft-net"
+arch=(x86_64 aarch64)
+url="https://github.com/printwithbrackets/weftchat"
+license=(MIT)
+depends=(qt6-base qt6-declarative qt6-multimedia qt6-svg opus libsodium)
+options=(!strip)
+
+# This PKGBUILD builds the desktop client from the working tree rather than a
+# release tarball, which is what `bin/install` wants. The relay server is a Go
+# program and ships separately (server/); it has no business in a desktop
+# package.
+_desktop="$(realpath "$startdir/..")"
+_repo="$(realpath "$_desktop/..")"
+_weftnet="${WEFT_NET_DIR:-$(realpath "$_repo/../weft-net")}"
+
+build() {
+    if [[ ! -f "$_weftnet/build/libweft_net.a" ]]; then
+        echo "weft-net is not built; run: make -C \"$_weftnet\"" >&2
+        return 1
+    fi
+    # Build out of tree so packaging never picks up (or overwrites) the
+    # developer's desktop/build/weftchat, which is linked against the weft-net
+    # dev tree and carries an rpath into it.
+    mkdir -p "$_desktop/build/pkgbuild"
+    cd "$_desktop/build/pkgbuild"
+    qmake6 ../../weftchat.pro "WEFT_ROOT=$_weftnet" WEFT_STATIC=1
+    make -j"$(nproc)"
+}
+
+package() {
+    install -Dm755 "$_desktop/build/pkgbuild/weftchat" "$pkgdir/usr/bin/weftchat"
+    install -Dm644 "$_desktop/pkgbuild/weftchat.desktop" \
+        "$pkgdir/usr/share/applications/weftchat.desktop"
+    install -Dm644 "$_desktop/pkgbuild/weftchat.svg" \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/weftchat.svg"
+    install -Dm644 "$_repo/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

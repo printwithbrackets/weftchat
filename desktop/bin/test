@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Run the desktop unit tests offscreen. The server suite lives in
+# server/ and runs with `go test ./...`; bin/test at the repo root runs both.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+mkdir -p build/tests
+cd build/tests
+qmake6 ../../tests/voiceframe_tests.pro
+make -j"$(nproc)"
+
+export QT_QPA_PLATFORM=offscreen
+export QT_QUICK_BACKEND=software
+./voiceframe_tests "$@"

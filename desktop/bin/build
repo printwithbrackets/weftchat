@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p build
+cd build
+if [[ -n "${WEFT_ROOT:-}" ]]; then
+    qmake6 ../weftchat.pro "WEFT_ROOT=$(realpath "$WEFT_ROOT")"
+else
+    qmake6 ../weftchat.pro
+fi
+make -j"$(nproc)"

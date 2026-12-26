@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/">
+        <file>Main.qml</file>
+        <file>Login.qml</file>
+        <file>Chat.qml</file>
+        <file>MessageRow.qml</file>
+        <file>ChannelRow.qml</file>
+        <file>Avatar.qml</file>
+        <file>VoicePanel.qml</file>
+        <file>ShortcutsOverlay.qml</file>
+    </qresource>
+</RCC>

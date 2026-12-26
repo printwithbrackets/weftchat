@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>weftchat</title>
+  <!-- A speech bubble whose tail doubles as a waveform: the app is chat and
+       voice in one place. -->
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="#1d2029"/>
+  <path d="M30 30h68a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H58l-18 14a3 3 0 0 1-4.8-2.4V88H30a12 12 0 0 1-12-12V42a12 12 0 0 1 12-12Z" fill="#7aa2f7"/>
+  <g fill="#1d2029">
+    <rect x="40" y="52" width="7" height="12" rx="3.5"/>
+    <rect x="52" y="44" width="7" height="28" rx="3.5"/>
+    <rect x="64" y="38" width="7" height="40" rx="3.5"/>
+    <rect x="76" y="46" width="7" height="24" rx="3.5"/>
+    <rect x="88" y="54" width="7" height="8" rx="3.5"/>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+# Build output
+build/
+desktop/build/
+server/build/
+*.o
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+Makefile
+.qmake.stash
+
+# Packages
+desktop/pkgbuild/pkg/
+desktop/pkgbuild/src/
+*.pkg.tar.*
+*.tar.zst
+
+# Runtime data: databases, keys, logs, screenshots
+*.db
+*.db-shm
+*.db-wal
+*.key
+*.log
+shots/
+
+# Editor / OS noise
+.idea/
+.vscode/
+*.swp
+.DS_Store
